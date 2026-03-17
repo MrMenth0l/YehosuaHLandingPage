@@ -1,0 +1,152 @@
+% =========================
+%  ATS-Friendly Resume (1 page) - Polished "resume-y" version
+% =========================
+
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{xurl} % line breaks for long URLs
+\usepackage[hidelinks]{hyperref} % keep this near the end of the preamble
+\pagenumbering{gobble}
+\setlist[itemize]{noitemsep, topsep=2pt, leftmargin=*}
+
+% Section style
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+
+% --- Minimal helpers (so your Projects section compiles) ---
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt,label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+\newcommand{\resumeItem}[1]{\item #1}
+
+\newcommand{\resumeSubheading}[4]{
+  \noindent\textbf{#1}\hfill #2\\
+  \textit{#3}\hfill \textit{#4}\\
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \noindent\textbf{#1}\hfill #2\\
+}
+
+\begin{document}
+
+% =========================
+% Header
+% =========================
+\begin{center}
+  {\LARGE \textbf{Yehosua Friedrich Hercules Perez}}\\
+  \vspace{4pt}
+  Guatemala City, Guatemala \;|\; +502 4994 4977 \;|\;
+  \href{mailto:yehosua.hercules4c@gmail.com}{yehosua.hercules4c@gmail.com} \;|\;
+  \href{https://github.com/MrMenth0l}{github.com/MrMenth0l}
+\end{center}
+
+% =========================
+% Education
+% =========================
+\section{EDUCATION}
+\resumeSubheading
+{Universidad del Valle de Guatemala (UVG)}{Guatemala City, Guatemala}
+{B.S. in Computer Science and Information Technology Engineering}{Jan 2024 -- Present}
+
+\resumeSubheading
+{Village School of Guatemala}{Guatemala City, Guatemala}
+{High School Diploma \;|\; Bachillerato en Ciencias y Letras (GPA: 3.2)}{2023}
+
+% =========================
+% Professional Experience
+% =========================
+\section{PROFESSIONAL EXPERIENCE}
+
+\resumeSubheading
+{Operations \& Client Support (Family Business)}{2022 -- 2024}
+{Inmobiliaria REBEHEPE}{Guatemala City, Guatemala}
+\resumeItemListStart
+  \resumeItem{Managed inventory records and kept property/material documentation organized and up to date.}
+  \resumeItem{Supported client relationships through scheduling, follow-ups, and timely inquiry handling.}
+  \resumeItem{Coordinated staff tasks and assisted marketing/outreach efforts to support day-to-day operations.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Volunteer -- Cash Handling \& Sales Support}{Dec 2024}
+{Zoah Surf Hotel}{El Pared\'on, Guatemala}
+\resumeItemListStart
+  \resumeItem{Handled POS/cashier tasks and supported accurate daily transactions.}
+  \resumeItem{Assisted on-site sales and guest service for international visitors.}
+\resumeItemListEnd
+
+% =========================
+% Technical Skills
+% =========================
+\section{TECHNICAL SKILLS}
+\noindent\textbf{Languages:} Python, Java, C, SQL, JavaScript, Kotlin\\
+\textbf{Backend/Data:} FastAPI, REST APIs, Redis, Parquet\\
+\textbf{Tools:} Git/GitHub, Docker, Linux/CLI, IntelliJ, Android Studio, VS Code, \LaTeX
+
+% =========================
+% Projects (Overleaf-safe)
+% =========================
+\section{PROJECTS}
+
+\resumeSubheadingOneLine
+{\textbf{Algorithmic Data Ingestion for Cryptocurrencies} \;|\; \href{https://github.com/MrMenth0l/algorithmic-data-ingestion-for-cryptocurrencies}{GitHub}}
+{\textit{Python, FastAPI, Redis, Parquet, Docker}}
+\begin{itemize}
+  \resumeItem{Built a multi-source ingestion pipeline and standardized outputs into a Redis feature store and Parquet data lake.}
+  \resumeItem{Implemented scheduled inference/decision flow with validation, monitoring, and operational safety gates.}
+\end{itemize}
+
+\resumeSubheadingOneLine
+{\textbf{HandTrackingModule\_opencv} \;|\; \href{https://github.com/MrMenth0l/HandTrackingModule\_opencv}{GitHub}}
+{\textit{Python, OpenCV, MediaPipe}}
+\begin{itemize}
+  \resumeItem{Developed real-time hand tracking with landmark extraction (up to two hands) from webcam input.}
+  \resumeItem{Added FPS measurement and configurable landmark rendering for debugging and demos.}
+\end{itemize}
+
+\resumeSubheadingOneLine
+{\textbf{Neural\_Network\_B-N} \;|\; \href{https://github.com/MrMenth0l/Neural\_Network\_B-N}{GitHub}}
+{\textit{Jupyter/Colab, Computer Vision}}
+\begin{itemize}
+  \resumeItem{Trained and evaluated an image classifier on a custom dataset (bolts vs nuts) using controlled experiments.}
+\end{itemize}
+
+\resumeSubheadingOneLine
+{\textbf{ProyectoDietas} \;|\; \href{https://github.com/MrMenth0l/ProyectoDietas}{GitHub}}
+{\textit{Java, Maven}}
+\begin{itemize}
+  \resumeItem{Built a Maven-structured Java project with organized source code and supporting project artifacts.}
+\end{itemize}
+% =========================
+% Core Competencies
+% =========================
+\section{CORE COMPETENCIES}
+\noindent Systems Thinking \;|\; Reliability \& Quality \;|\; Ownership \;|\; Documentation \;|\; Customer-Facing Communication
+
+% =========================
+% Leadership and Involvement
+% =========================
+\section{LEADERSHIP AND INVOLVEMENT}
+\begin{itemize}
+  \item \textbf{Best Speaker (Spanish)} --- UFM Interschool Debate Tournament \hfill Sep 2022
+  \item \textbf{Best Delegate} --- HACIA Democracy Summit of the Americas XXVII (ADHOC Committee) \hfill Oct 2022
+  \item \textbf{AASCA Debate (English Team):} 3rd Place (2022), 2nd Place (2023)
+\end{itemize}
+
+% =========================
+% Community Service
+% =========================
+\section{COMMUNITY SERVICE / VOLUNTEERISM}
+\begin{itemize}
+  \item \textbf{Beach Cleanup Participant} --- El Pared\'on, Guatemala \hfill 2025
+  \item \textbf{Bolsas de Amor Volunteer} --- Village School of Guatemala \hfill 2018 -- 2023
+\end{itemize}
+
+\end{document}
