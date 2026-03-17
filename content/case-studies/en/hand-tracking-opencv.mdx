@@ -1,0 +1,24 @@
+---
+repoName: HandTrackingModule_opencv
+slug: hand-tracking-opencv
+problem:
+  - Real-time tracking is only useful if the output can be inspected and tuned while the system is running.
+  - A workable demo needed more than detection alone; it needed feedback on what the model saw and how well it was performing.
+approach:
+  - Combined MediaPipe landmark detection with OpenCV rendering to track up to two hands from a webcam feed.
+  - Added FPS measurement and configurable landmark overlays to make debugging part of the tool instead of an afterthought.
+outcomes:
+  - Produced a reusable vision module that is easier to demo, test, and reason about than a bare detection script.
+  - Strengthened the habit of building observability directly into interactive systems.
+---
+## Why it matters
+
+This project stays in the flagship set because it shows a pattern that matters across the rest of the portfolio: build the thing, then make it inspectable. In vision work especially, it is easy to stop once the output looks impressive. I wanted the project to be usable for iteration, not just screenshots.
+
+## Debuggability was part of the feature set
+
+The FPS readout and landmark rendering are not decoration. They are what made the module useful while testing. When a real-time system behaves differently under motion, lighting, or clutter, those layers make the behavior visible fast.
+
+## Why this fits the broader portfolio
+
+Even though it sits outside the backend/data lane, it still matches the same working style: clearer inputs, better feedback loops, and enough structure that the next iteration starts from something understandable.
