@@ -177,6 +177,7 @@ function getOverlayForRepo(repoName: string) {
 
 export function getProjects(locale: Locale): MergedProject[] {
   return repoSnapshots
+    .filter((snapshot) => getOverlayForRepo(snapshot.name).visibility !== "hidden")
     .map((snapshot) => buildProject(locale, snapshot, getOverlayForRepo(snapshot.name)))
     .sort(sortProjects);
 }

@@ -13,7 +13,7 @@ export function SiteFooter({ locale, note }: SiteFooterProps) {
   return (
     <footer className="site-footer">
       <div className="shell site-footer__inner">
-        <div>
+        <div className="site-footer__intro">
           <p className="footer-title">{profile.name}</p>
           <p className="footer-copy">{note}</p>
         </div>

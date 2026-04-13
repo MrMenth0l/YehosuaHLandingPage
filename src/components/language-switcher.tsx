@@ -31,9 +31,9 @@ export function LanguageSwitcher({
 
   return (
     <Link className="locale-switcher" href={nextPath} aria-label={label}>
-      <span>{locale.toUpperCase()}</span>
+      <span className="locale-switcher__label">{locale.toUpperCase()}</span>
       <span className="locale-switcher__divider" />
-      <span>{nextLocale.toUpperCase()}</span>
+      <span className="locale-switcher__next">{nextLocale.toUpperCase()}</span>
     </Link>
   );
 }

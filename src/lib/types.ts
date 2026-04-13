@@ -1,18 +1,20 @@
 import type { ReactNode } from "react";
 
 export type Locale = "en" | "es";
+export type Theme = "system" | "light" | "dark";
 
 export type LocalizedString = Record<Locale, string>;
 
 export type ProjectCategory =
   | "web-systems-product"
+  | "mobile-native"
   | "data-ml"
   | "computer-vision-experiments"
-  | "android-kotlin"
   | "java-cs-foundations"
   | "games-tools-misc";
 
 export type ProjectTier = "flagship" | "spotlight" | "archive";
+export type ProjectVisibility = "visible" | "hidden";
 
 export interface ContactLink {
   href: string;
@@ -81,6 +83,7 @@ export interface ProjectOverlay {
   slug?: string;
   category: ProjectCategory;
   tier: ProjectTier;
+  visibility?: ProjectVisibility;
   order?: number;
   role: LocalizedString;
   tagline: LocalizedString;

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
+import { SectionHeading } from "@/components/section-heading";
 import {
   communityService,
   contactLinks,
@@ -47,115 +49,169 @@ export default async function ResumePage({
   }
 
   const copy = siteCopy[locale].resumePage;
+  const sections = copy.sections;
 
   return (
     <div className="shell">
       <section className="section">
-        <div className="resume-intro">
-          <p className="eyebrow">{copy.eyebrow}</p>
-          <h1>{copy.title}</h1>
-          <p>{copy.description}</p>
-        </div>
+        <SectionHeading
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          description={copy.description}
+        />
 
-        <div className="resume-grid">
-          <div className="resume-panel panel">
-            <p className="label">{profile.name}</p>
-            <p className="section-copy">{profile.headline[locale]}</p>
-            <p className="section-copy">{profile.location}</p>
-            <div className="resume-actions">
-              <Link className="button" href={resumePdfPath} target="_blank" rel="noreferrer">
-                {copy.downloadLabel}
-              </Link>
-              <Link className="button-secondary" href={resumePdfPath} target="_blank" rel="noreferrer">
-                {copy.openLabel}
-              </Link>
+        <div className="resume-layout">
+          <div className="resume-layout__main">
+            <article className="info-panel info-panel--emphasis">
+              <p className="label">{copy.summaryTitle}</p>
+              <p>{copy.summaryDescription}</p>
+            </article>
+
+            <article className="resume-summary">
+              <div className="resume-summary__header">
+                <div>
+                  <p className="label">{profile.name}</p>
+                  <h2>{profile.headline[locale]}</h2>
+                </div>
+                <p className="resume-summary__location">{profile.location}</p>
+              </div>
+
+              <div className="utility-links">
+                {contactLinks.map((link) => (
+                  <Link key={link.href} className="text-link" href={link.href} target="_blank" rel="noreferrer">
+                    <span>{pickLocale(link.label, locale)}</span>
+                    {link.href.startsWith("mailto:") || link.href.startsWith("tel:") ? (
+                      <ArrowRightIcon />
+                    ) : (
+                      <ArrowUpRightIcon />
+                    )}
+                  </Link>
+                ))}
+              </div>
+            </article>
+
+            <div className="resume-sections">
+              <article className="content-block">
+                <div className="content-block__heading">
+                  <p className="label">{sections.educationLabel}</p>
+                  <h2>{sections.educationTitle}</h2>
+                </div>
+                <div className="info-list">
+                  {education.map((item) => (
+                    <div key={item.institution}>
+                      <strong>{item.institution}</strong>
+                      <p>{item.degree[locale]}</p>
+                      <p>{item.period} | {item.location}</p>
+                    </div>
+                  ))}
+                </div>
+              </article>
+
+              <article className="content-block">
+                <div className="content-block__heading">
+                  <p className="label">{sections.skillsLabel}</p>
+                  <h2>{sections.skillsTitle}</h2>
+                </div>
+
+                {skillGroups.map((group) => (
+                  <div key={group.label.en} className="stack-group">
+                    <p className="meta-label">{group.label[locale]}</p>
+                    <div className="tag-list">
+                      {group.items.map((item) => (
+                        <span key={item} className="tag">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+
+                <div className="stack-group">
+                  <p className="meta-label">{siteCopy[locale].skills.competenciesTitle}</p>
+                  <div className="tag-list">
+                    {coreCompetencies.map((item) => (
+                      <span key={item.en} className="tag">
+                        {item[locale]}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+
+              <article className="content-block">
+                <div className="content-block__heading">
+                  <p className="label">{sections.experienceLabel}</p>
+                  <h2>{sections.experienceTitle}</h2>
+                </div>
+                <div className="info-list">
+                  {experience.map((item) => (
+                    <div key={item.company}>
+                      <strong>{item.title[locale]}</strong>
+                      <p>{item.company} | {item.period}</p>
+                      <p>{item.location}</p>
+                      <ul className="content-block__list">
+                        {item.bullets.map((bullet) => (
+                          <li key={bullet.en}>{bullet[locale]}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </article>
+
+              <article className="content-block">
+                <div className="content-block__heading">
+                  <p className="label">{sections.leadershipLabel}</p>
+                  <h2>{sections.leadershipTitle}</h2>
+                </div>
+                <div className="info-list">
+                  {[...leadership, ...communityService].map((item) => (
+                    <div key={item.organization + item.period}>
+                      <strong>{item.title[locale]}</strong>
+                      <p>{item.organization}</p>
+                      <p>{item.location ? `${item.location} | ` : ""}{item.period}</p>
+                    </div>
+                  ))}
+                </div>
+              </article>
             </div>
-            <div className="contact-row">
-              {contactLinks.map((link) => (
-                <Link key={link.href} className="text-link" href={link.href} target="_blank" rel="noreferrer">
-                  {pickLocale(link.label, locale)}
+          </div>
+
+          <aside className="resume-layout__aside">
+            <div className="document-card">
+              <p className="label">{copy.previewLabel}</p>
+              <p>{copy.documentDescription}</p>
+
+              <div className="resume-actions">
+                <Link className="button" href={resumePdfPath} target="_blank" rel="noreferrer">
+                  <span>{copy.downloadLabel}</span>
+                  <ArrowUpRightIcon />
                 </Link>
-              ))}
+                <Link className="button button--secondary" href={resumePdfPath} target="_blank" rel="noreferrer">
+                  <span>{copy.openLabel}</span>
+                  <ArrowUpRightIcon />
+                </Link>
+              </div>
+
+              <div className="document-card__desktop">
+                <iframe src={resumePdfPath} title="Resume PDF preview" />
+              </div>
+
+              <details className="document-card__mobile">
+                <summary>{copy.previewLabel}</summary>
+                <iframe src={resumePdfPath} title="Resume PDF preview mobile" />
+              </details>
             </div>
-          </div>
 
-          <div className="resume-panel panel">
-            <p className="label">{copy.previewLabel}</p>
-            <div className="resume-preview">
-              <iframe src={resumePdfPath} title="Resume PDF preview" />
+            <div className="info-panel">
+              <p className="label">{siteCopy[locale].contact.eyebrow}</p>
+              <p>{siteCopy[locale].contact.title}</p>
+              <Link className="button button--secondary" href={`/${locale}/contact`}>
+                <span>{copy.contactCta}</span>
+                <ArrowRightIcon />
+              </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="resume-grid">
-          <article className="resume-section panel">
-            <p className="label">{locale === "en" ? "Education" : "Educacion"}</p>
-            <ul>
-              {education.map((item) => (
-                <li key={item.institution}>
-                  <strong>{item.institution}</strong>
-                  <br />
-                  {item.degree[locale]}
-                  <br />
-                  {item.period} | {item.location}
-                </li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="resume-section panel">
-            <p className="label">{locale === "en" ? "Skills" : "Habilidades"}</p>
-            <ul>
-              {skillGroups.map((group) => (
-                <li key={group.label.en}>
-                  <strong>{group.label[locale]}:</strong> {group.items.join(", ")}
-                </li>
-              ))}
-              <li>
-                <strong>{locale === "en" ? "Core competencies" : "Competencias clave"}:</strong>{" "}
-                {coreCompetencies.map((item) => item[locale]).join(", ")}
-              </li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="resume-grid">
-          <article className="resume-section panel">
-            <p className="label">{locale === "en" ? "Experience" : "Experiencia"}</p>
-            <ul>
-              {experience.map((item) => (
-                <li key={item.company}>
-                  <strong>{item.title[locale]}</strong>
-                  <br />
-                  {item.company} | {item.period}
-                  <br />
-                  {item.location}
-                  <br />
-                  {item.bullets.map((bullet) => bullet[locale]).join(" ")}
-                </li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="resume-section panel">
-            <p className="label">{locale === "en" ? "Leadership and service" : "Liderazgo y servicio"}</p>
-            <ul>
-              {[...leadership, ...communityService].map((item) => (
-                <li key={item.organization + item.period}>
-                  <strong>{item.title[locale]}</strong>
-                  <br />
-                  {item.organization}
-                  <br />
-                  {item.location ? `${item.location} | ` : ""}
-                  {item.period}
-                </li>
-              ))}
-            </ul>
-          </article>
+          </aside>
         </div>
       </section>
     </div>

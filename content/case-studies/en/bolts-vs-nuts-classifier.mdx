@@ -2,23 +2,23 @@
 repoName: Neural_Network_B-N
 slug: bolts-vs-nuts-classifier
 problem:
-  - Even a small classification problem becomes noisy if the dataset, training loop, and evaluation process are inconsistent.
-  - The project needed to stay simple enough to understand while still being structured enough to compare results honestly.
+  - Small image-classification work gets noisy fast when dataset handling, training, and evaluation are inconsistent.
+  - The setup needed to stay simple enough to inspect while still producing fair comparisons.
 approach:
-  - Built the workflow around a custom bolts-vs-nuts dataset inside a notebook-first environment.
-  - Focused on controlled experimentation and evaluation rather than chasing unnecessary model complexity.
+  - Built the workflow around a custom bolts-vs-nuts dataset in a notebook-first environment.
+  - Kept the focus on controlled experimentation and evaluation instead of adding unnecessary model complexity.
 outcomes:
-  - Produced a working classifier and a clearer understanding of what disciplined experimentation looks like in a small ML project.
-  - Reinforced that data quality and evaluation design matter as much as the model choice itself.
+  - Produced a working classifier and a clearer view of disciplined experimentation in a small ML project.
+  - Reinforced that dataset quality and evaluation design matter as much as model choice.
 ---
-## Why it stays featured
+## Why it matters
 
-This repo is not here because it is the most advanced machine-learning project imaginable. It is here because it shows the right instinct: make the experiment small enough to understand, then treat the setup seriously enough that the results still mean something.
+The value here is not model novelty. It is the discipline of keeping a small classification problem understandable. With a limited dataset, the useful work was setting up a workflow that made comparisons fair and results easier to interpret.
 
-## The value was in the evaluation loop
+## The experiment needed clear boundaries
 
-The most useful part of the project was building a workflow I could reason about. That mattered more than trying to dress the project up as something larger than it was. The outcome was a better grasp of datasets, training comparisons, and how quickly model claims become weak when the surrounding process is sloppy.
+A notebook-first setup made it easier to control the dataset, compare runs, and pay attention to evaluation instead of inflating the project. That mattered more than adding complexity for its own sake.
 
-## How it connects to the rest of the site
+## What it shows
 
-The same pattern shows up here as in the backend and vision projects: clearer structure, fewer hidden assumptions, and more emphasis on understanding the system than on writing the loudest possible summary of it.
+This project reinforces a pattern that matters across the rest of the work: keep the scope small enough to reason about, then treat the process seriously enough that the output is worth trusting.

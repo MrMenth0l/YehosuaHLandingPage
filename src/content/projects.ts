@@ -21,12 +21,14 @@ function project(
     order?: number;
     slug?: string;
     stack?: string[];
+    visibility?: "visible" | "hidden";
   },
 ): ProjectOverlay {
   return {
     repoName,
     category,
     tier,
+    visibility: options?.visibility,
     role,
     tagline,
     summary,
@@ -44,29 +46,29 @@ export const flagshipRepoNames = [
 ] as const;
 
 export const spotlightRepoNames = [
-  "Lab4-SisTecWeb",
-  "MineriaDatos-Lab2",
-  "ProyectoSoftwareFlowDesk",
-  "Portfolio_YehosuaHercules",
+  "One",
+  "Vroom",
+  "YehosuaHLandingPage",
+  "Lab5",
 ] as const;
 
 export const projectCategoryOrder: ProjectCategory[] = [
   "web-systems-product",
+  "mobile-native",
   "data-ml",
   "computer-vision-experiments",
-  "android-kotlin",
   "java-cs-foundations",
   "games-tools-misc",
 ];
 
 export const projectCategoryLabels: Record<ProjectCategory, LocalizedString> = {
   "web-systems-product": localize("Web Systems & Product", "Sistemas Web y Producto"),
+  "mobile-native": localize("Mobile & Native", "Mobile y Nativo"),
   "data-ml": localize("Data / ML", "Datos / ML"),
   "computer-vision-experiments": localize(
     "Computer Vision & Experiments",
     "Vision por Computadora y Experimentos",
   ),
-  "android-kotlin": localize("Android / Kotlin", "Android / Kotlin"),
   "java-cs-foundations": localize(
     "Java / CS Foundations",
     "Java / Fundamentos de Computacion",
@@ -79,20 +81,110 @@ export const projectTierLabels: Record<
   Record<ProjectTier | "all", string>
 > = {
   en: {
-    all: "All work",
-    flagship: "Flagship",
+    all: "All projects",
+    flagship: "Selected work",
     spotlight: "Current work",
-    archive: "Archive",
+    archive: "Additional work",
   },
   es: {
-    all: "Todo el trabajo",
-    flagship: "Destacados",
+    all: "Todos los proyectos",
+    flagship: "Trabajo seleccionado",
     spotlight: "Trabajo actual",
-    archive: "Archivo",
+    archive: "Trabajo adicional",
   },
 };
 
 export const projectOverlays: ProjectOverlay[] = [
+  project(
+    "One",
+    "mobile-native",
+    "spotlight",
+    localize("Native product foundation", "Base de producto nativo"),
+    localize(
+      "iOS habit and planning product with FastAPI services, analytics, reminders, and a clear vertical-slice structure.",
+      "Producto iOS de habitos y planeacion con servicios en FastAPI, analitica, recordatorios y una estructura vertical bien definida.",
+    ),
+    localize(
+      "One stands out because it connects app structure, backend contracts, persistence, and product decisions in the same build.",
+      "One destaca porque junta estructura de app, contratos backend, persistencia y decisiones de producto dentro del mismo build.",
+    ),
+    {
+      order: 1,
+      stack: ["Swift", "SwiftUI", "FastAPI", "SQLAlchemy", "PostgreSQL"],
+    },
+  ),
+  project(
+    "Vroom",
+    "mobile-native",
+    "spotlight",
+    localize("Native drive-tracking product", "Producto nativo de seguimiento de manejo"),
+    localize(
+      "iPhone-first drive tracker with local persistence, route replay, scoring, and modular service boundaries.",
+      "Drive tracker para iPhone con persistencia local, replay de rutas, scoring y limites de servicio modulares.",
+    ),
+    localize(
+      "It pushes past classwork into product architecture, device capabilities, and feature integration across a native app.",
+      "Empuja mas alla del coursework hacia arquitectura de producto, capacidades del dispositivo e integracion real de funciones dentro de una app nativa.",
+    ),
+    {
+      order: 2,
+      stack: ["Swift", "SwiftUI", "SwiftData", "CoreLocation", "CoreMotion"],
+    },
+  ),
+  project(
+    "YehosuaHLandingPage",
+    "web-systems-product",
+    "spotlight",
+    localize("Portfolio product system", "Sistema de producto para portafolio"),
+    localize(
+      "Bilingual Next.js portfolio with localized content, MDX case studies, and a structured project index.",
+      "Portafolio bilingue en Next.js con contenido localizado, casos de estudio en MDX e indice estructurado de proyectos.",
+    ),
+    localize(
+      "This site matters as product work because it turns engineering experience into a clearer interface instead of just listing projects.",
+      "Este sitio importa como trabajo de producto porque convierte experiencia de ingenieria en una interfaz mas clara en vez de solo listar proyectos.",
+    ),
+    {
+      order: 3,
+      stack: ["Next.js", "TypeScript", "MDX", "Bilingual UX"],
+    },
+  ),
+  project(
+    "Lab5",
+    "web-systems-product",
+    "spotlight",
+    localize("Web systems assignment", "Proyecto de sistemas web"),
+    localize(
+      "Mini blog in vanilla HTML, CSS, and JavaScript with search, create-post flow, and explicit UI states over DummyJSON.",
+      "Mini blog en HTML, CSS y JavaScript puro con busqueda, flujo para crear posts y estados de UI bien definidos sobre DummyJSON.",
+    ),
+    localize(
+      "Small in scope, but useful because it shows front-end state handling, API integration, and response to empty or error conditions.",
+      "Es pequeno en alcance, pero util porque muestra manejo de estados de front-end, integracion con API y respuesta a estados vacios o de error.",
+    ),
+    {
+      order: 4,
+      stack: ["HTML", "CSS", "JavaScript", "REST API"],
+    },
+  ),
+  project(
+    "Lab5-SisTecWeb",
+    "web-systems-product",
+    "archive",
+    localize("Course placeholder", "Placeholder de curso"),
+    localize(
+      "Public course repository that is still empty.",
+      "Repositorio publico del curso que todavia esta vacio.",
+    ),
+    localize(
+      "Kept in the raw catalog for accuracy, but hidden from the site until it contains substantive work.",
+      "Se mantiene en el catalogo base por exactitud, pero se oculta del sitio hasta que tenga trabajo sustantivo.",
+    ),
+    {
+      visibility: "hidden",
+      stack: ["Web Systems"],
+    },
+  ),
   project(
     "algorithmic-data-ingestion-for-cryptocurrencies",
     "data-ml",
@@ -172,15 +264,15 @@ export const projectOverlays: ProjectOverlay[] = [
   project(
     "Lab4-SisTecWeb",
     "web-systems-product",
-    "spotlight",
-    localize("Recent web systems lab", "Laboratorio reciente de sistemas web"),
+    "archive",
+    localize("Web systems lab", "Laboratorio de sistemas web"),
     localize(
-      "One of the newest JavaScript repos on the profile and a better signal of current web work.",
-      "Uno de los repositorios mas recientes en JavaScript del perfil y mejor senal del trabajo web actual.",
+      "Vanilla JavaScript coursework from the same web systems run as the newer assignments.",
+      "Trabajo en JavaScript puro de la misma linea de sistemas web que las tareas mas nuevas.",
     ),
     localize(
-      "Part of the recent web systems sequence and worth surfacing because it shows fresher front-end work than older portfolio material.",
-      "Parte de la secuencia reciente de sistemas web y vale la pena destacarlo porque muestra trabajo front-end mas fresco que material de portafolio mas viejo.",
+      "Useful as context for the current web work because it shows the sequence, not only the latest assignment.",
+      "Sirve como contexto para el trabajo web actual porque deja ver la secuencia y no solo la ultima entrega.",
     ),
     {
       order: 1,
@@ -190,15 +282,15 @@ export const projectOverlays: ProjectOverlay[] = [
   project(
     "MineriaDatos-Lab2",
     "data-ml",
-    "spotlight",
-    localize("Recent data-mining lab", "Laboratorio reciente de mineria de datos"),
+    "archive",
+    localize("Data-mining lab", "Laboratorio de mineria de datos"),
     localize(
-      "Current coursework on the data side of the profile, delivered through a web-facing repo.",
-      "Curso actual del lado de datos del perfil, entregado desde un repositorio con capa web.",
+      "Data-mining coursework delivered through a simple web-facing build.",
+      "Trabajo de mineria de datos entregado con una capa web simple.",
     ),
     localize(
-      "A newer repo that helps the portfolio show ongoing academic work in data rather than only older experiments.",
-      "Repositorio nuevo que ayuda a mostrar trabajo academico vigente en datos y no solo experimentos mas viejos.",
+      "Useful because it keeps the data track visible alongside the stronger backend and ML projects.",
+      "Sirve porque mantiene visible la linea de datos junto a los proyectos mas fuertes de backend y ML.",
     ),
     {
       order: 2,
@@ -208,15 +300,15 @@ export const projectOverlays: ProjectOverlay[] = [
   project(
     "ProyectoSoftwareFlowDesk",
     "web-systems-product",
-    "spotlight",
+    "archive",
     localize("Software project workspace", "Espacio de trabajo de proyecto de software"),
     localize(
-      "Repo centered on flow, structure, and software project framing rather than empty polish.",
-      "Repositorio centrado en flujo, estructura y planteamiento de proyecto de software, no en polish vacio.",
+      "Project space centered on flow, structure, and software planning rather than surface polish.",
+      "Espacio de proyecto centrado en flujo, estructura y planeacion de software mas que en polish superficial.",
     ),
     localize(
-      "Important because it points to how I think about project shape and delivery, not only final screens or isolated code snippets.",
-      "Importa porque apunta a como pienso la forma y la entrega de un proyecto, no solo a pantallas finales o snippets aislados.",
+      "It stays relevant because it shows project framing and delivery thinking, not only final interfaces or code samples.",
+      "Sigue siendo relevante porque muestra forma de proyecto y logica de entrega, no solo interfaces finales o muestras de codigo.",
     ),
     {
       order: 3,
@@ -226,15 +318,15 @@ export const projectOverlays: ProjectOverlay[] = [
   project(
     "Portfolio_YehosuaHercules",
     "web-systems-product",
-    "spotlight",
+    "archive",
     localize("Earlier portfolio iteration", "Iteracion anterior del portafolio"),
     localize(
-      "An older portfolio repo that makes the evolution of the current site visible.",
-      "Repositorio anterior de portafolio que hace visible la evolucion del sitio actual.",
+      "Earlier version of the portfolio before the current content and system work.",
+      "Version anterior del portafolio antes del trabajo actual de sistema y contenido.",
     ),
     localize(
-      "Kept in the spotlight row because it shows the presentation layer improving over time instead of appearing fully formed.",
-      "Se mantiene en el spotlight porque muestra como la capa de presentacion mejora con el tiempo y no aparece de la nada.",
+      "Useful as progression because it shows how the presentation layer changed over time instead of appearing finished all at once.",
+      "Sirve como progresion porque muestra como la capa de presentacion cambia con el tiempo y no aparece terminada de golpe.",
     ),
     {
       order: 4,
@@ -247,12 +339,12 @@ export const projectOverlays: ProjectOverlay[] = [
     "archive",
     localize("Web systems lab", "Laboratorio de sistemas web"),
     localize(
-      "Part of the recent web coursework sequence and useful for showing progression through the class.",
-      "Parte de la secuencia reciente de sistemas web y util para mostrar progresion dentro del curso.",
+      "Part of the recent web systems sequence and useful for reading the class progression.",
+      "Parte de la secuencia reciente de sistemas web y util para leer la progresion del curso.",
     ),
     localize(
-      "Supports the newer web work by showing the broader run of class repos behind it.",
-      "Apoya el trabajo web mas nuevo al mostrar la corrida mas amplia de repos de clase que lo rodean.",
+      "Supports the newer web work by showing the broader run of class projects behind it.",
+      "Apoya el trabajo web mas nuevo al mostrar la corrida mas amplia de proyectos del curso que lo rodean.",
     ),
   ),
   project(
@@ -261,12 +353,12 @@ export const projectOverlays: ProjectOverlay[] = [
     "archive",
     localize("Notebook-based course project", "Proyecto de curso basado en notebooks"),
     localize(
-      "Jupyter-heavy repo that likely sits closer to prototyping, analysis, or experimentation.",
-      "Repositorio con mucho notebook que probablemente se acerca mas a prototipado, analisis o experimentacion.",
+      "Notebook-heavy course work that sits closer to prototyping, analysis, and experimentation.",
+      "Trabajo de curso con fuerte uso de notebooks que se acerca mas a prototipado, analisis y experimentacion.",
     ),
     localize(
-      "Useful as part of the data track in the profile, especially when read alongside the other mining and ML repos.",
-      "Util como parte de la linea de datos del perfil, especialmente junto a los otros repos de mineria y ML.",
+      "Useful as part of the data track, especially alongside the other mining and ML projects.",
+      "Util como parte de la linea de datos, sobre todo junto a los otros proyectos de mineria y ML.",
     ),
   ),
   project(
@@ -275,8 +367,8 @@ export const projectOverlays: ProjectOverlay[] = [
     "archive",
     localize("Early web systems lab", "Laboratorio inicial de sistemas web"),
     localize(
-      "An earlier HTML-focused lab from the same course line as the newer web repos.",
-      "Laboratorio temprano enfocado en HTML dentro de la misma linea de curso que los repos web mas nuevos.",
+      "An earlier HTML-focused lab from the same course line as the newer web projects.",
+      "Laboratorio temprano enfocado en HTML dentro de la misma linea de curso que los proyectos web mas nuevos.",
     ),
     localize(
       "Shows the starting point of the web coursework before the more recent iterations.",
@@ -289,8 +381,8 @@ export const projectOverlays: ProjectOverlay[] = [
     "archive",
     localize("Software project coursework", "Curso de proyecto de software"),
     localize(
-      "Repo tied to software-project coursework and likely more about structure and process than surface-level visuals.",
-      "Repositorio ligado a curso de proyecto de software y probablemente mas relacionado con estructura y proceso que con visuales de superficie.",
+      "Course project focused more on structure and process than on surface-level visuals.",
+      "Proyecto de curso mas enfocado en estructura y proceso que en visuales de superficie.",
     ),
     localize(
       "Relevant because the portfolio should show how project thinking develops, not only technical experiments.",
@@ -317,8 +409,8 @@ export const projectOverlays: ProjectOverlay[] = [
     "archive",
     localize("Security and shell practice lab", "Laboratorio de practica en seguridad y shell"),
     localize(
-      "A repo that reads like command-line or security practice rather than a polished product build.",
-      "Repositorio que se lee mas como practica de linea de comandos o seguridad que como producto pulido.",
+      "Shell and security practice that reads more like a drill than a polished product build.",
+      "Practica de shell y seguridad que se lee mas como drill que como producto pulido.",
     ),
     localize(
       "Worth keeping visible because technical maturity also comes from labs and tooling drills, not just headline projects.",
@@ -329,66 +421,66 @@ export const projectOverlays: ProjectOverlay[] = [
     "MineriaDatos",
     "data-ml",
     "archive",
-    localize("Foundational data-mining repo", "Repositorio base de mineria de datos"),
+    localize("Foundational data-mining project", "Proyecto base de mineria de datos"),
     localize(
-      "Older data-mining coursework that gives context to the newer mining labs on the profile.",
-      "Curso anterior de mineria de datos que da contexto a los labs mas recientes del perfil.",
+      "Older data-mining coursework that gives context to the newer mining labs.",
+      "Trabajo anterior de mineria de datos que da contexto a los labs mas recientes.",
     ),
     localize(
-      "Helps show that the data track is not a one-off repo but a recurring part of the work.",
-      "Ayuda a mostrar que la linea de datos no es un repo aislado sino una parte repetida del trabajo.",
+      "Helps show that the data track is recurring and not limited to a single project.",
+      "Ayuda a mostrar que la linea de datos es recurrente y no se limita a un solo proyecto.",
     ),
   ),
   project(
     "Laboratorio5",
-    "android-kotlin",
+    "mobile-native",
     "archive",
     localize("Kotlin lab", "Laboratorio en Kotlin"),
     localize(
-      "Later-stage Kotlin coursework from the Android and mobile side of the profile.",
-      "Trabajo de Kotlin de una etapa mas avanzada dentro del lado Android y mobile del perfil.",
+      "Later-stage Kotlin coursework from the mobile side of the work.",
+      "Trabajo de Kotlin de una etapa mas avanzada dentro del lado mobile del trabajo.",
     ),
     localize(
-      "Useful as part of the mobile track even if it is not one of the headline repos.",
-      "Util como parte de la linea mobile aunque no sea uno de los repos principales.",
+      "Useful as part of the mobile track even if it is not one of the headline projects.",
+      "Util como parte de la linea mobile aunque no sea uno de los proyectos principales.",
     ),
   ),
   project(
     "Domingazo",
-    "android-kotlin",
+    "mobile-native",
     "archive",
     localize("Kotlin app experiment", "Experimento de app en Kotlin"),
     localize(
-      "A Kotlin-based repo that looks more like an app or prototype than a systems assignment.",
-      "Repositorio en Kotlin que parece mas una app o prototipo que una tarea de sistemas.",
+      "Kotlin work that looks more like an app or prototype than a systems assignment.",
+      "Trabajo en Kotlin que se parece mas a una app o prototipo que a una tarea de sistemas.",
     ),
     localize(
-      "Adds variety to the mobile side of the archive and keeps the portfolio from looking one-dimensional.",
-      "Agrega variedad al lado mobile del archivo y evita que el portafolio se vea unidimensional.",
+      "Adds variety to the mobile track and keeps the portfolio from reading as one-dimensional.",
+      "Agrega variedad a la linea mobile y evita que el portafolio se lea como algo unidimensional.",
     ),
   ),
   project(
     "Photos",
-    "android-kotlin",
+    "mobile-native",
     "archive",
     localize("Photo-focused Kotlin exercise", "Ejercicio de Kotlin enfocado en fotos"),
     localize(
-      "A Kotlin repo that likely explores media, UI, or photo-related mobile behavior.",
-      "Repositorio en Kotlin que probablemente explora media, UI o comportamiento mobile relacionado con fotos.",
+      "Kotlin work that likely explores media, UI, or photo-related mobile behavior.",
+      "Trabajo en Kotlin que probablemente explora media, UI o comportamiento mobile relacionado con fotos.",
     ),
     localize(
-      "Included as part of the broader Android track rather than isolated as a single showcase piece.",
-      "Incluido como parte de la linea Android mas amplia y no como pieza aislada de exhibicion.",
+      "Included as part of the broader mobile track rather than as an isolated showcase piece.",
+      "Incluido como parte de la linea mobile mas amplia y no como pieza aislada de exhibicion.",
     ),
   ),
   project(
     "GenAI_Competition",
-    "android-kotlin",
+    "mobile-native",
     "archive",
     localize("Competition-oriented prototype", "Prototipo orientado a competencia"),
     localize(
-      "A Kotlin repo tied to a GenAI competition context rather than a generic class lab.",
-      "Repositorio en Kotlin ligado a un contexto de competencia de GenAI y no a un laboratorio de clase generico.",
+      "Kotlin project tied to a GenAI competition context rather than a generic class lab.",
+      "Proyecto en Kotlin ligado a un contexto de competencia de GenAI y no a un laboratorio de clase generico.",
     ),
     localize(
       "Useful because it hints at experimentation under a constraint or event setting, not just course cadence.",
@@ -399,14 +491,14 @@ export const projectOverlays: ProjectOverlay[] = [
     "MrMenth0l",
     "games-tools-misc",
     "archive",
-    localize("GitHub profile configuration", "Configuracion del perfil de GitHub"),
+    localize("Public profile configuration", "Configuracion de perfil publico"),
     localize(
-      "Profile repository for GitHub presence and account-level presentation details.",
-      "Repositorio de perfil para la presencia en GitHub y detalles de presentacion a nivel de cuenta.",
+      "Configuration work for the public developer profile and account-level presentation.",
+      "Trabajo de configuracion para el perfil publico de desarrollador y su presentacion general.",
     ),
     localize(
-      "Not a product project, but it still belongs in the archive because the public developer surface matters.",
-      "No es un proyecto-producto, pero igual pertenece al archivo porque la superficie publica del desarrollador importa.",
+      "Not product work, but still useful because the public developer surface is part of how technical work is presented.",
+      "No es trabajo de producto, pero igual sirve porque la superficie publica del desarrollador tambien forma parte de como se presenta el trabajo tecnico.",
     ),
   ),
   project(
@@ -415,22 +507,22 @@ export const projectOverlays: ProjectOverlay[] = [
     "archive",
     localize("Small course project", "Proyecto pequeno de curso"),
     localize(
-      "A compact course repo that reads as part of the general foundations track.",
-      "Repositorio corto de curso que se lee como parte de la linea general de fundamentos.",
+      "Compact course work that fits into the broader foundations track.",
+      "Trabajo corto de curso que encaja dentro de la linea general de fundamentos.",
     ),
     localize(
-      "Kept visible because the archive should reflect progression, including smaller repositories with rougher edges.",
-      "Se mantiene visible porque el archivo debe reflejar progresion, incluyendo repos pequenos y mas toscos.",
+      "Kept visible because the full project index should show progression, including smaller builds with rougher edges.",
+      "Se mantiene visible porque el indice completo debe mostrar progresion, incluyendo trabajos pequenos y mas toscos.",
     ),
   ),
   project(
     "Laboratorio4.2",
-    "android-kotlin",
+    "mobile-native",
     "archive",
     localize("Intermediate Kotlin lab", "Laboratorio intermedio en Kotlin"),
     localize(
-      "Mid-sequence Kotlin coursework from the Android portion of the profile.",
-      "Trabajo intermedio en Kotlin dentro de la porcion Android del perfil.",
+      "Mid-sequence Kotlin coursework from the mobile portion of the work.",
+      "Trabajo intermedio en Kotlin dentro de la porcion mobile del trabajo.",
     ),
     localize(
       "Part of the mobile progression, useful more as continuity than as a standalone highlight.",
@@ -439,12 +531,12 @@ export const projectOverlays: ProjectOverlay[] = [
   ),
   project(
     "Lab4Android",
-    "android-kotlin",
+    "mobile-native",
     "archive",
     localize("Android lab", "Laboratorio Android"),
     localize(
-      "Android coursework repo showing the mobile side of the portfolio directly.",
-      "Repositorio de curso Android que muestra de forma directa el lado mobile del portafolio.",
+      "Android coursework that shows the mobile side of the work directly.",
+      "Trabajo de curso en Android que muestra de forma directa el lado mobile del trabajo.",
     ),
     localize(
       "Important for range: the site should not read as only backend and data when mobile work is present too.",
@@ -453,21 +545,21 @@ export const projectOverlays: ProjectOverlay[] = [
   ),
   project(
     "Laboratorio3_interfacesHerencia",
-    "android-kotlin",
+    "mobile-native",
     "archive",
     localize("Interfaces and inheritance lab", "Laboratorio de interfaces y herencia"),
     localize(
-      "Kotlin repo focused on object-oriented concepts like interfaces and inheritance.",
-      "Repositorio en Kotlin enfocado en conceptos orientados a objetos como interfaces y herencia.",
+      "Kotlin work focused on object-oriented concepts like interfaces and inheritance.",
+      "Trabajo en Kotlin enfocado en conceptos orientados a objetos como interfaces y herencia.",
     ),
     localize(
-      "Useful because it makes the learning path visible instead of skipping straight to finished-looking repos.",
-      "Util porque hace visible el camino de aprendizaje en vez de saltar directo a repos con apariencia final.",
+      "Useful because it makes the learning path visible instead of skipping straight to finished-looking projects.",
+      "Util porque hace visible el camino de aprendizaje en vez de saltar directo a proyectos con apariencia final.",
     ),
   ),
   project(
     "Laboratorio3",
-    "android-kotlin",
+    "mobile-native",
     "archive",
     localize("Kotlin coursework lab", "Laboratorio de curso en Kotlin"),
     localize(
@@ -475,8 +567,8 @@ export const projectOverlays: ProjectOverlay[] = [
       "Otro paso dentro de la secuencia de Kotlin, util como parte de la linea Android mas amplia.",
     ),
     localize(
-      "Better represented as part of a grouped archive than as a standalone hero project.",
-      "Se representa mejor como parte de un archivo agrupado que como proyecto principal aislado.",
+      "Better represented as part of grouped mobile work than as a standalone hero piece.",
+      "Se representa mejor como parte de trabajo mobile agrupado que como pieza principal aislada.",
     ),
   ),
   project(
@@ -485,8 +577,8 @@ export const projectOverlays: ProjectOverlay[] = [
     "archive",
     localize("Graph algorithm implementation", "Implementacion de algoritmo de grafos"),
     localize(
-      "Repository centered on implementing the Bellman-Ford algorithm in Java.",
-      "Repositorio centrado en implementar el algoritmo Bellman-Ford en Java.",
+      "Java implementation of the Bellman-Ford algorithm.",
+      "Implementacion en Java del algoritmo Bellman-Ford.",
     ),
     localize(
       "A straightforward CS foundations signal: algorithm work, implementation detail, and problem-solving without unnecessary branding.",
@@ -497,10 +589,10 @@ export const projectOverlays: ProjectOverlay[] = [
     "hdt9",
     "java-cs-foundations",
     "archive",
-    localize("Later-stage homework repo", "Repositorio de tarea de etapa avanzada"),
+    localize("Later-stage homework", "Tarea de etapa avanzada"),
     localize(
-      "One of the later homework repositories in the Java foundations run.",
-      "Uno de los repositorios de tarea mas avanzados dentro de la corrida de fundamentos en Java.",
+      "One of the later homework projects in the Java foundations run.",
+      "Uno de los proyectos de tarea mas avanzados dentro de la corrida de fundamentos en Java.",
     ),
     localize(
       "Included to show continuity in course work rather than pretending the learning path was shorter than it was.",
@@ -511,14 +603,14 @@ export const projectOverlays: ProjectOverlay[] = [
     "HDT8",
     "java-cs-foundations",
     "archive",
-    localize("Homework repository", "Repositorio de tarea"),
+    localize("Homework assignment", "Tarea"),
     localize(
-      "Part of the Java homework sequence in the profile.",
-      "Parte de la secuencia de tareas en Java del perfil.",
+      "Part of the Java homework sequence.",
+      "Parte de la secuencia de tareas en Java.",
     ),
     localize(
-      "Small on its own, but useful inside a transparent archive of how the foundations were built.",
-      "Pequeno por si solo, pero util dentro de un archivo transparente de como se construyeron los fundamentos.",
+      "Small on its own, but useful inside a clear record of how the foundations were built.",
+      "Pequeno por si solo, pero util dentro de un registro claro de como se construyeron los fundamentos.",
     ),
   ),
   project(
@@ -531,32 +623,32 @@ export const projectOverlays: ProjectOverlay[] = [
       "Proyecto de curso ligado a Lisp o a conceptos de lenguajes de programacion y no al desarrollo general de apps.",
     ),
     localize(
-      "Good evidence that the profile includes conceptual CS work, not only application-layer exercises.",
-      "Buena evidencia de que el perfil incluye trabajo conceptual de computacion y no solo ejercicios de capa aplicativa.",
+      "Good evidence that the work includes conceptual CS material, not only application-layer exercises.",
+      "Buena evidencia de que el trabajo incluye material conceptual de computacion y no solo ejercicios de capa aplicativa.",
     ),
   ),
   project(
     "HDT5",
     "java-cs-foundations",
     "archive",
-    localize("Python homework repo", "Repositorio de tarea en Python"),
+    localize("Python homework", "Tarea en Python"),
     localize(
-      "A Python-based homework repository from the earlier academic work on the profile.",
-      "Repositorio de tarea en Python proveniente del trabajo academico mas temprano del perfil.",
+      "Python-based homework from the earlier academic work.",
+      "Tarea en Python proveniente del trabajo academico mas temprano.",
     ),
     localize(
-      "Useful as part of the long-tail archive because it shows language range and earlier implementation practice.",
-      "Util como parte del archivo largo porque muestra rango de lenguaje y practica temprana de implementacion.",
+      "Useful because it shows language range and earlier implementation practice.",
+      "Util porque muestra rango de lenguaje y practica temprana de implementacion.",
     ),
   ),
   project(
     "HDT4",
     "java-cs-foundations",
     "archive",
-    localize("Homework repository", "Repositorio de tarea"),
+    localize("Homework assignment", "Tarea"),
     localize(
-      "Another repo from the Java homework track in the profile.",
-      "Otro repositorio dentro de la linea de tareas en Java del perfil.",
+      "Another project from the Java homework track.",
+      "Otro proyecto dentro de la linea de tareas en Java.",
     ),
     localize(
       "Kept visible as part of the honest long-tail record of classwork and repetition.",
@@ -567,24 +659,24 @@ export const projectOverlays: ProjectOverlay[] = [
     "HDT3",
     "java-cs-foundations",
     "archive",
-    localize("Homework repository", "Repositorio de tarea"),
+    localize("Homework assignment", "Tarea"),
     localize(
-      "Early Java coursework repository from the same homework sequence.",
-      "Repositorio temprano de trabajo en Java dentro de la misma secuencia de tareas.",
+      "Early Java coursework from the same homework sequence.",
+      "Trabajo temprano en Java dentro de la misma secuencia de tareas.",
     ),
     localize(
-      "More useful in aggregate than alone, which is exactly why the archive exists.",
-      "Mas util en conjunto que por separado, que es justamente por lo que existe el archivo.",
+      "More useful in aggregate than alone, which is exactly why the full project index exists.",
+      "Mas util en conjunto que por separado, que es justamente por lo que existe el indice completo.",
     ),
   ),
   project(
     "HDT2",
     "java-cs-foundations",
     "archive",
-    localize("Homework repository", "Repositorio de tarea"),
+    localize("Homework assignment", "Tarea"),
     localize(
-      "Early coursework repo from the Java foundations line.",
-      "Repositorio temprano de la linea de fundamentos en Java.",
+      "Early coursework from the Java foundations line.",
+      "Trabajo temprano de la linea de fundamentos en Java.",
     ),
     localize(
       "Visible here to make the learning curve legible instead of curating it away.",
@@ -597,12 +689,12 @@ export const projectOverlays: ProjectOverlay[] = [
     "archive",
     localize("Foundations assignment", "Tarea de fundamentos"),
     localize(
-      "Assignment repository from the earlier foundations side of the profile.",
-      "Repositorio de tarea desde la parte mas temprana de fundamentos del perfil.",
+      "Assignment from the earlier foundations side of the work.",
+      "Tarea de la parte mas temprana de fundamentos dentro del trabajo.",
     ),
     localize(
-      "Included because the archive should show how the foundation was built, not only the later projects.",
-      "Incluido porque el archivo debe mostrar como se construyo la base y no solo los proyectos posteriores.",
+      "Included because the index should show how the foundation was built, not only the later projects.",
+      "Incluido porque el indice debe mostrar como se construyo la base y no solo los proyectos posteriores.",
     ),
   ),
   project(
@@ -615,22 +707,22 @@ export const projectOverlays: ProjectOverlay[] = [
       "Proyecto en Java construido alrededor de un modelo de dominio tipo finca orientado a objetos.",
     ),
     localize(
-      "A more domain-shaped class project that helps the archive feel broader than algorithm and lab repos alone.",
-      "Proyecto de clase con mas forma de dominio que ayuda a que el archivo se sienta mas amplio que solo repos de algoritmos y laboratorios.",
+      "A more domain-shaped class project that makes the index broader than only algorithm and lab work.",
+      "Proyecto de clase con mas forma de dominio que hace que el indice se sienta mas amplio que solo algoritmos y laboratorios.",
     ),
   ),
   project(
     "RepositorioTaller1",
     "games-tools-misc",
     "archive",
-    localize("Git workshop repo", "Repositorio de taller de Git"),
+    localize("Git workshop exercise", "Ejercicio de taller de Git"),
     localize(
-      "Repository from a Git workshop or tooling exercise.",
-      "Repositorio proveniente de un taller de Git o ejercicio de herramientas.",
+      "Exercise from a Git workshop or tooling drill.",
+      "Ejercicio proveniente de un taller de Git o un drill de herramientas.",
     ),
     localize(
-      "Small, but still relevant because developer workflow skills deserve space in the archive too.",
-      "Pequeno, pero igual relevante porque las habilidades de workflow del desarrollador tambien merecen espacio en el archivo.",
+      "Small, but still relevant because developer workflow skills deserve space in the work record too.",
+      "Pequeno, pero igual relevante porque las habilidades de workflow del desarrollador tambien merecen espacio dentro del registro de trabajo.",
     ),
   ),
   project(
@@ -643,8 +735,8 @@ export const projectOverlays: ProjectOverlay[] = [
       "Proyecto grupal en Java con dominio tipo finca y estructura orientada a objetos.",
     ),
     localize(
-      "Useful because it shows project work done in a group context rather than only solo repositories.",
-      "Util porque muestra trabajo de proyecto en contexto grupal y no solo repositorios individuales.",
+      "Useful because it shows project work done in a group context and not only solo builds.",
+      "Util porque muestra trabajo de proyecto en contexto grupal y no solo builds individuales.",
     ),
   ),
   project(
@@ -653,12 +745,12 @@ export const projectOverlays: ProjectOverlay[] = [
     "archive",
     localize("Java game project", "Proyecto de juego en Java"),
     localize(
-      "Java bingo project that adds some game logic to the course-work side of the profile.",
-      "Proyecto de bingo en Java que agrega algo de logica de juego al lado de coursework del perfil.",
+      "Java bingo project that adds game logic to the coursework side of the work.",
+      "Proyecto de bingo en Java que agrega logica de juego al lado de coursework del trabajo.",
     ),
     localize(
-      "Another example of the archive being broader than only backend and data repos.",
-      "Otro ejemplo de que el archivo es mas amplio que solo repos de backend y datos.",
+      "Another example of the work being broader than only backend and data projects.",
+      "Otro ejemplo de que el trabajo es mas amplio que solo proyectos de backend y datos.",
     ),
   ),
   project(
@@ -667,8 +759,8 @@ export const projectOverlays: ProjectOverlay[] = [
     "archive",
     localize("Intro OOP lab", "Laboratorio introductorio de POO"),
     localize(
-      "Introductory object-oriented programming classwork repository.",
-      "Repositorio introductorio de trabajo de clase en programacion orientada a objetos.",
+      "Introductory object-oriented programming classwork.",
+      "Trabajo introductorio de clase en programacion orientada a objetos.",
     ),
     localize(
       "Useful because it makes the early learning stages explicit instead of hiding them behind later work.",
@@ -685,8 +777,8 @@ export const projectOverlays: ProjectOverlay[] = [
       "Ejercicio grupal introductorio del trabajo temprano en orientacion a objetos.",
     ),
     localize(
-      "Not glamorous, but exactly the kind of repo that should remain visible in a truthful archive.",
-      "No es glamoroso, pero es exactamente el tipo de repo que debe seguir visible en un archivo honesto.",
+      "Not glamorous, but exactly the kind of early work that should remain visible in an honest project index.",
+      "No es glamoroso, pero es exactamente el tipo de trabajo temprano que debe seguir visible en un indice honesto.",
     ),
   ),
   project(
@@ -699,8 +791,8 @@ export const projectOverlays: ProjectOverlay[] = [
       "Experimento temprano alrededor de pathfinding y visualizacion usando un enfoque orientado a juegos.",
     ),
     localize(
-      "Older, but still one of the more obviously interactive experiments on the profile.",
-      "Mas viejo, pero sigue siendo uno de los experimentos mas claramente interactivos del perfil.",
+      "Older, but still one of the more clearly interactive experiments in the work.",
+      "Mas viejo, pero sigue siendo uno de los experimentos mas claramente interactivos dentro del trabajo.",
     ),
   ),
   project(
@@ -713,8 +805,8 @@ export const projectOverlays: ProjectOverlay[] = [
       "Proyecto pequeno estilo Pong construido con graficos turtle en Python.",
     ),
     localize(
-      "Part of the early experimentation layer in the profile and useful as visible progression.",
-      "Parte de la capa temprana de experimentacion del perfil y util como progresion visible.",
+      "Part of the early experimentation layer and useful as visible progression.",
+      "Parte de la capa temprana de experimentacion y util como progresion visible.",
     ),
   ),
 ];

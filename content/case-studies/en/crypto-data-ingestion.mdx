@@ -3,22 +3,22 @@ repoName: algorithmic-data-ingestion-for-cryptocurrencies
 slug: crypto-data-ingestion
 problem:
   - External market sources do not arrive with the same structure, cadence, or failure modes.
-  - A useful pipeline needed standardized outputs, visibility into bad inputs, and storage layers that served different jobs well.
+  - A useful pipeline needed standardized outputs, visible failure states, and storage layers built for different jobs.
 approach:
   - Normalized data from multiple sources before writing it into Redis for faster access and Parquet for longer-lived records.
-  - Added scheduled execution, validation, and safety checks so the pipeline could fail in visible ways instead of silently drifting.
+  - Added scheduled execution, validation, and safety checks so the pipeline could fail visibly instead of silently drifting.
 outcomes:
-  - Produced a stronger systems project than a one-off API script because the data flow could be reasoned about end to end.
-  - Set the tone for how I like to build backend work: observable, structured, and easier to inspect later.
+  - Produced a stronger systems project than a one-off API script because the full data flow can be reasoned about end to end.
+  - Set the tone for how backend work should behave here: observable, structured, and easy to inspect later.
 ---
-## Why this is one of the flagship repos
+## Why it matters
 
-This repo earns a case-study slot because it is closer to systems work than to a standalone coding exercise. The useful part was not just fetching data. The useful part was deciding how the data should move, where it should live, and how to keep the pipeline honest when inputs or assumptions changed.
+This project matters because it turns a simple "pull market data" task into a real systems problem. Different sources arrive with different shapes, update rhythms, and failure modes. The work was in deciding how data should move through the pipeline and how to keep that flow inspectable once it started running.
 
-## Storage was part of the design, not an afterthought
+## Storage choices shaped the system
 
-Using Redis and Parquet together forced a more realistic design. Redis handled quick-access patterns, while Parquet acted as the longer-lived data layer for later analysis. That split made the project better because it pushed the thinking beyond "where do I dump the output" and into "what role does each layer serve."
+Redis and Parquet solved different jobs. Redis kept recent data easy to access. Parquet kept a longer-lived record for later analysis. That split forced clearer decisions about data lifetime, read patterns, and failure handling instead of pushing everything into one bucket.
 
-## What it says about my workflow
+## What the implementation shows
 
-I tend to care about the parts of a backend system that keep it readable after the first demo works. Scheduling, validation, explicit failure, and storage choices are not glamorous, but they are what separate a useful pipeline from a disposable script.
+The most important parts are the boring ones: normalization, validation, scheduled runs, and visible failure. Those decisions make the pipeline easier to trust, debug, and extend.

@@ -25,9 +25,11 @@ export default async function LocaleLayout({
   }
 
   return (
-    <div className="site-root">
+    <div className="site-root" lang={locale}>
       <SiteHeader locale={locale} switchLabel={siteCopy[locale].switchLabel} />
-      <main className="site-main">{children}</main>
+      <main className="site-main" id="main-content">
+        {children}
+      </main>
       <SiteFooter locale={locale} note={siteCopy[locale].footer.note} />
     </div>
   );

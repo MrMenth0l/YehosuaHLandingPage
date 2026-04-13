@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Manrope, Space_Grotesk } from "next/font/google";
+
+import { getThemeScript } from "@/lib/theme";
+
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -33,10 +36,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: getThemeScript() }} />
+      </head>
       <body
         className={`${spaceGrotesk.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
       >
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

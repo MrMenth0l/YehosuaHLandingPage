@@ -6,19 +6,19 @@ problem:
   - Un demo util necesitaba mas que deteccion; necesitaba feedback sobre lo que el modelo ve y como se esta comportando.
 approach:
   - Combine deteccion de landmarks con MediaPipe y renderizado con OpenCV para seguir hasta dos manos desde webcam.
-  - Agregue medicion de FPS y overlays configurables para volver la depuracion parte del modulo y no algo externo.
+  - Agregue medicion de FPS y overlays configurables para que la depuracion quedara dentro del modulo.
 outcomes:
-  - El resultado fue un modulo de vision reutilizable y mucho mas facil de probar que un script de deteccion desnudo.
+  - El resultado fue un modulo de vision reutilizable y mas facil de probar que un script de deteccion desnudo.
   - Tambien reforzo el habito de construir observabilidad dentro de sistemas interactivos.
 ---
 ## Por que importa
 
-Este proyecto se mantiene entre los principales porque muestra un patron que importa en todo el portafolio: construir la funcionalidad y luego volverla inspeccionable. En vision es facil detenerse cuando la salida se ve llamativa. Yo queria que el proyecto sirviera para iterar, no solo para sacar capturas.
+Este proyecto sirve porque en vision en tiempo real no basta con que la deteccion funcione una vez. Hace falta feedback mientras el sistema corre. El modulo se construyo para volver visibles los landmarks, la tasa de cuadros y el comportamiento general durante las pruebas.
 
-## La capacidad de depurar fue parte del feature set
+## La observabilidad fue parte de la funcionalidad
 
-El contador de FPS y el renderizado de landmarks no son decoracion. Son lo que vuelve util al modulo mientras se prueba. Cuando un sistema en tiempo real cambia segun movimiento, luz o ruido visual, esas capas hacen el comportamiento visible rapido.
+El contador de FPS y los overlays de landmarks no estan para decorar. Sirven para ver rapido si movimiento, luz o ruido visual estan afectando la salida.
 
-## Como encaja con el resto del sitio
+## Lo que se arrastra al resto del trabajo
 
-Aunque este mas lejos del carril backend/datos, mantiene la misma forma de trabajo: entradas mas claras, mejores loops de feedback y suficiente estructura para que la siguiente iteracion empiece desde algo entendible.
+El mismo habito aparece en otros proyectos: volver legible el sistema mientras corre. En vision eso es obvio, pero tambien se nota en servicios backend y en manejo de estado de interfaz.

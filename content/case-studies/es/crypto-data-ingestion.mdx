@@ -3,22 +3,22 @@ repoName: algorithmic-data-ingestion-for-cryptocurrencies
 slug: crypto-data-ingestion
 problem:
   - Las fuentes externas de mercado no llegan con la misma estructura, cadencia ni modos de falla.
-  - Un pipeline util necesitaba salidas estandarizadas, visibilidad sobre entradas malas y capas de almacenamiento con trabajos distintos.
+  - Un pipeline util necesitaba salidas estandarizadas, fallas visibles y capas de almacenamiento con trabajos distintos.
 approach:
   - Normalice datos de multiples fuentes antes de escribirlos en Redis para acceso rapido y en Parquet para registros mas duraderos.
   - Agregue ejecucion programada, validacion y safety checks para que el pipeline fallara de forma visible y no por deriva silenciosa.
 outcomes:
-  - El resultado fue un proyecto mas cercano a sistemas que a un script suelto de APIs.
-  - Tambien fijo un patron de trabajo: backend observable, estructurado y facil de inspeccionar despues.
+  - El resultado fue un proyecto mas cercano a sistemas que a un script suelto de APIs porque todo el flujo se puede seguir de punta a punta.
+  - Tambien dejo claro como debe comportarse el trabajo backend aqui: observable, estructurado y facil de inspeccionar despues.
 ---
-## Por que este repo entra al grupo principal
+## Por que importa
 
-Este repo gana un caso de estudio porque se parece mas a trabajo de sistemas que a un simple ejercicio de codigo. Lo valioso no fue solo traer datos. Lo valioso fue decidir como se movian, donde debian vivir y como mantener el pipeline honesto cuando cambiaban las entradas o las suposiciones.
+Este proyecto sirve porque convierte una tarea simple de traer datos de mercado en un problema real de sistemas. Las fuentes no llegan con la misma forma, ritmo ni fallas. El trabajo estuvo en decidir como debian moverse esos datos y como mantener visible ese flujo una vez en ejecucion.
 
-## El almacenamiento fue parte del diseno
+## El almacenamiento definio parte del sistema
 
-Usar Redis y Parquet juntos obligo a un diseno mas realista. Redis resolvia acceso rapido, mientras Parquet actuaba como capa mas durable para analisis posterior. Esa separacion mejoro el proyecto porque empujo el razonamiento mas alla de "donde guardo la salida" hacia "que rol cumple cada capa."
+Redis y Parquet resolvian trabajos distintos. Redis dejaba los datos recientes listos para consulta rapida. Parquet guardaba un registro mas durable para analisis posterior. Esa separacion obligo a pensar vida util, patrones de lectura y manejo de fallas con mas claridad.
 
-## Lo que dice de mi forma de trabajar
+## Lo que muestra la implementacion
 
-Suelo preocuparme por las partes del backend que mantienen el sistema legible despues de que la primera demo ya corre. Scheduling, validacion, fallas explicitas y decisiones de almacenamiento no son vistosas, pero son lo que separa un pipeline util de un script desechable.
+Lo mas importante aqui son las partes menos vistosas: normalizacion, validacion, ejecucion programada y fallas visibles. Son esas decisiones las que vuelven el pipeline mas confiable, mas facil de depurar y mas facil de extender.
